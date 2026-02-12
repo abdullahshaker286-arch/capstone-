@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nouuuryyy🌸🌸🌸🌸 </title>
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff0f5;
+  position: relative;
+}
+
+/* Background flower */
+.bg-flower {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 150vw;
+  opacity: 0.12;
+  z-index: -5;
+  pointer-events: none;
+  filter: blur(2px) drop-shadow(0 0 50px rgba(255,105,180,0.3));
+  transform: rotate(-10deg);
+  animation: flowerFloat 18s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+  0%   { transform: rotate(-10deg) scale(1); }
+  50%  { transform: rotate(-6deg) scale(1.05); }
+  100% { transform: rotate(-10deg) scale(1); }
+}
+
+/* Intro */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #ffe4ec, #fff0f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+  perspective: 800px;
+}
+
+.bear-container {
+  position: relative;
+  width: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+}
+
+.bear-img {
+  width: 100%;
+  filter: drop-shadow(0 20px 25px rgba(0,0,0,0.3));
+  animation: breathe 4s ease-in-out infinite, sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+.eye-shine {
+  position: absolute;
+  top: 36%;
+  left: 53%;
+  width: 60px;
+  height: 30px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), transparent 60%);
+  opacity: 0.4;
+  animation: eyeGlow 3s ease-in-out infinite;
+  border-radius: 50%;
+}
+
+@keyframes eyeGlow {
+  0%,100% { opacity: 0.25; }
+  50% { opacity: 0.6; }
+}
+
+.speech {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: white;
+  padding: 20px 28px;
+  border-radius: 30px;
+  font-size: 22px;
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+  animation: pop 1s forwards;
+  white-space: nowrap;
+}
+
+@keyframes pop {
+  to { transform: translateX(-50%) scale(1); }
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 18px 14px 0;
+  border-style: solid;
+  border-color: white transparent transparent;
+}
+
+.choices {
+  position: absolute;
+  bottom: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 38px;
+}
+
+.choice {
+  background: linear-gradient(135deg, #ff69b4, #ff85c1);
+  color: white;
+  padding: 18px 30px;
+  border-radius: 35px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  animation: float 2.4s ease-in-out infinite;
+}
+
+.choice:nth-child(2) { animation-delay: 1.2s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Main page */
+.square-container {
+  width: 90vw;
+  height: 90vh;
+  position: relative;
+  display: none;
+}
+
+.box-small {
+  width: 22vw;
+  height: 22vh;
+  background: #8B0000;
+  color: white;
+  border-radius: 15px;
+  text-align: center;
+  padding: 10px;
+  position: absolute;
+}
+
+.box-small.top-left { top: 0; left: 0; }
+.box-small.top-right { top: 0; right: 0; }
+.box-small.bottom-left { bottom: 0; left: 0; }
+.box-small.bottom-right { bottom: 0; right: 0; }
+
+.box-big {
+  width: 40vw;
+  height: 40vh;
+  background: #FF69B4;
+  color: white;
+  border-radius: 20px;
+  text-align: center;
+  padding: 10px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
+
+.flower {
+  font-size: 35px;
+  cursor: pointer;
+}
+
+.text, .big-video {
+  display: none;
+  font-size: 20px;
+}
+
+.big-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.butterfly {
+  position: absolute;
+  font-size: 50px;
+  pointer-events: none;
+  animation: explode 3s forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(calc(-300px + 600px * var(--x)), calc(-300px + 600px * var(--y))) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.flying {
+  position: fixed;
+  font-size: 40px;
+  pointer-events: none;
+  animation: fly 20s linear infinite;
+}
+
+@keyframes fly {
+  0% { transform: translate(-10vw,20vh); }
+  50% { transform: translate(110vw,50vh); }
+  100% { transform: translate(-10vw,80vh); }
+}
+
+.falling {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-flower">🌸</div>
+
+<div id="intro">
+  <div class="bear-container">
+    <img src="pp.png" class="bear-img">
+    <div class="eye-shine"></div>
+    <div class="speech">do you want to go on yaa nouuryyy?</div>
+    <div class="choices">
+      <div class="choice" onclick="enter()">yes</div>
+      <div class="choice" onclick="enter()">yess</div>
+    </div>
+  </div>
+</div>
+
+<div class="square-container">
+  <div class="box-small top-left">
+    <span class="flower">🌸</span>
+    <div class="text">شكرا انك موجوده ✨✨✨✨✨</div>
+  </div>
+  <div class="box-small top-right">
+    <span class="flower">🌸</span>
+    <div class="text">شكرا انك بتخلي الحياه احسن, حتى لو مش اسهل بس ان في امل  🌸🌸🌸🌸🌸</div>
+  </div>
+  <div class="box-small bottom-left">
+    <span class="flower">🌸</span>
+    <div class="text">شكرا على كل فرصة اديتهالي اعبر بيها عن حاجه او اي محاوله انت عملتيها تعبري بيها   💖</div>
+  </div>
+  <div class="box-small bottom-right">
+    <span class="flower">🌸</span>
+    <div class="text">شكرا ان بعد كل ال حصل في الترم ده خليتيني عايز اني اقوم من النوم الصبح علشان ابدأ يوم جديد جزء منه انت  ❤️❤️❤️❤️❤️</div>
+  </div>
+  <div class="box-big">
+    <span class="flower">🌸</span>
+    <video class="big-video" src="N.mp4" controls></video>
+  </div>
+</div>
+
+<script>
+function enter() {
+  const intro = document.getElementById('intro');
+  intro.style.opacity = '0';
+  setTimeout(() => {
+    intro.remove();
+    document.querySelector('.square-container').style.display = 'block';
+  }, 800);
+}
+
+const bear = document.querySelector('.bear-container');
+document.addEventListener('mousemove', e => {
+  if(!bear) return;
+  const x = (window.innerWidth/2 - e.clientX)/25;
+  const y = (window.innerHeight/2 - e.clientY)/25;
+  bear.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+document.querySelectorAll('.flower').forEach(f => {
+  f.onclick = () => {
+    const box = f.parentElement;
+    const text = box.querySelector('.text');
+    const video = box.querySelector('.big-video');
+    if(text) text.style.display = text.style.display === 'block' ? 'none' : 'block';
+    if(video){ video.style.display='block'; video.paused?video.play():video.pause(); }
+
+    for(let i=0;i<20;i++){
+      const b=document.createElement('span');
+      b.textContent = Math.random()>0.5?'🌸':'🦋';
+      b.className='butterfly';
+      b.style.left='50%';
+      b.style.top='50%';
+      b.style.setProperty('--x',Math.random());
+      b.style.setProperty('--y',Math.random());
+      box.appendChild(b);
+      setTimeout(()=>b.remove(),3000);
+    }
+  }
+});
+
+for(let i=0;i<5;i++){
+  const fb=document.createElement('div');
+  fb.className='flying';
+  fb.textContent='🦋';
+  fb.style.top=Math.random()*100+'vh';
+  fb.style.animationDelay=i*3+'s';
+  document.body.appendChild(fb);
+}
+
+setInterval(()=>{
+  const f=document.createElement('div');
+  f.className='falling';
+  f.textContent = Math.random()>0.5?'🌸':'💖';
+  f.style.left = Math.random()*100+'vw';
+  f.style.animationDuration = 5 + Math.random()*5 + 's';
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),10000);
+},500);
+</script>
+
+</body>
+</html>
